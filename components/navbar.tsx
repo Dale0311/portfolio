@@ -75,7 +75,7 @@ export default function Navbar() {
                 className={`px-4 py-2 bg-transparent ${
                   isScrolled
                     ? "border-foreground text-foreground hover:bg-foreground hover:text-primary-foreground "
-                    : "border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary "
+                    : "border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-foreground "
                 }`}
               >
                 Get in touch

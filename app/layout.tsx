@@ -1,7 +1,7 @@
 // For adding custom fonts with other frameworks, see:
 // https://tailwindcss.com/docs/font-family
 import type { Metadata } from "next";
-import { Inter, Source_Serif_4, JetBrains_Mono } from "next/font/google";
+import { Inter, Merriweather, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const fontSans = Inter({
@@ -9,7 +9,7 @@ const fontSans = Inter({
   variable: "--font-sans",
 });
 
-const fontSerif = Source_Serif_4({
+const fontSerif = Merriweather({
   subsets: ["latin"],
   variable: "--font-serif",
 });
