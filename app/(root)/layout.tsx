@@ -2,7 +2,7 @@ import Navbar from "@/components/navbar";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <main className="space-y-8">
+    <main>
       <Navbar />
       {children}
     </main>

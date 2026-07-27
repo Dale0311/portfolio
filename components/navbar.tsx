@@ -1,42 +1,85 @@
 "use client";
 
-import logo from "@/asset/logowname.svg";
+import logo from "@/asset/logo.svg";
 import Image from "next/image";
 import { Button } from "./ui/button";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
+
 export default function Navbar() {
-  const style = `relative font-medium text-muted-foreground transition-colors hover:text-primary
-          after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0
-          after:bg-foreground after:transition-all after:duration-300
-          hover:after:w-full`;
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  const style = cn(
+    `
+    relative text-sm font-medium transition-colors
+    after:absolute after:-bottom-1 after:left-0 after:h-0.5 after:w-0
+    after:transition-all after:duration-300
+    hover:after:w-full
+  `,
+    isScrolled
+      ? "text-foreground after:bg-primary after:bg-foreground"
+      : "text-primary-foreground/80 hover:text-primary-foreground/100 after:bg-primary-foreground",
+  );
+  const logoStyle = isScrolled ? "" : "text-primary-foreground";
   return (
-    <div className="border bg-transparent sticky top-0 z-50">
-      <div className="md:w-3/4 lg:w-1/2 mx-auto">
-        <nav className="flex justify-between mx-auto border py-4">
-          <Image src={logo} alt="my logo" className="w-40 h-auto" priority />
-          <ul className="flex items-center space-x-8 text-primary/60">
-            <li>
-              <Link href="#" className={style}>
-                Home
-              </Link>
-            </li>
+    <div
+      className={`sticky top-0 z-50 transition-colors duration-300 ${
+        isScrolled
+          ? "bg-background/95 backdrop-blur-md border-b"
+          : "bg-[#1B1815]"
+      }`}
+    >
+      <div className="md:w-3/4 lg:w-3/5 mx-auto">
+        <nav className="flex justify-between mx-auto py-6">
+          <Link href="#" className="flex items-center space-x-4">
+            <Image src={logo} alt="my logo" className="w-8 h-auto" priority />
+
+            <h1 className={`text-sm font-medium ${logoStyle}`}>Dale Cabarle</h1>
+          </Link>
+
+          <ul className="flex items-center space-x-8">
             <li>
               <Link href="#" className={style}>
                 About
               </Link>
             </li>
+
             <li>
               <Link href="#" className={style}>
                 Project
               </Link>
             </li>
+
             <li>
               <Link href="#" className={style}>
                 Tech Stack
               </Link>
             </li>
+
             <li>
-              <Button>Contact</Button>
+              <Button
+                variant="outline"
+                className={`px-4 py-2 bg-transparent ${
+                  isScrolled
+                    ? "border-foreground text-foreground hover:bg-foreground hover:text-primary-foreground "
+                    : "border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-primary "
+                }`}
+              >
+                Get in touch
+              </Button>
             </li>
           </ul>
         </nav>
