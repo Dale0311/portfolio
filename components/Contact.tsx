@@ -1,5 +1,7 @@
 import { ArrowUpRight } from "lucide-react";
-import { Button } from "./ui/button";
+import { buttonVariants } from "./ui/button";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 function Contact() {
   return (
@@ -27,24 +29,35 @@ function Contact() {
         </p>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
-          <Button className="w-full sm:flex-1 py-4 sm:py-6">
+          <Link
+            href={"mailto:mrdalecabarle@gmail.com"}
+            className={`w-full sm:flex-1 py-4 sm:py-6 ${buttonVariants({ variant: "default" })}`}
+          >
             Start a conversation
             <ArrowUpRight className="ml-2 h-4 w-4" />
-          </Button>
+          </Link>
 
-          <Button
-            variant="outline"
-            className="w-full sm:flex-1 py-4 sm:py-6 bg-transparent"
+          <Link
+            href={"https://github.com/DCDev04"}
+            target="_"
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "w-full sm:flex-1 py-4 sm:py-6 border-primary-foreground bg-transparent",
+            )}
           >
             Github
-          </Button>
+          </Link>
 
-          <Button
-            variant="outline"
-            className="w-full sm:flex-1 py-4 sm:py-6 bg-transparent"
+          <Link
+            href={"https://linkedin.com/in/albert-dale-cabarle-451444268"}
+            target="_"
+            className={cn(
+              buttonVariants({ variant: "outline" }),
+              "w-full sm:flex-1 py-4 sm:py-6 border-primary-foreground bg-transparent",
+            )}
           >
             LinkedIn
-          </Button>
+          </Link>
         </div>
       </div>
     </section>

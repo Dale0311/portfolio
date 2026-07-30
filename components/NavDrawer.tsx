@@ -14,14 +14,15 @@ import {
 } from "@/components/ui/drawer";
 import { Menu, X } from "lucide-react";
 
-const navItems = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Tech Stack", href: "#techstack" },
-  { label: "Contact", href: "#contact" },
-];
-
-function NavDrawer({ isScrolled }: { isScrolled: boolean }) {
+function NavDrawer({
+  isScrolled,
+  navItems,
+  scrollTo,
+}: {
+  isScrolled: boolean;
+  navItems: { label: string; href: string }[];
+  scrollTo: (id: string) => void;
+}) {
   const [open, setOpen] = React.useState(false);
 
   return (
@@ -60,7 +61,10 @@ function NavDrawer({ isScrolled }: { isScrolled: boolean }) {
             <Link
               key={item.href}
               href={item.href}
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                setOpen(false);
+                scrollTo(item.href.slice(1));
+              }}
               className="rounded-lg px-4 py-4 text-lg font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
             >
               {item.label}

@@ -1,7 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
-import { Button } from "./ui/button";
+import { buttonVariants } from "./ui/button";
 import { Badge } from "./ui/badge";
 import CodeWindow from "./CodeBlock";
+import Link from "next/link";
+import { cn } from "@/lib/utils";
 
 export default function HomeSection() {
   return (
@@ -33,22 +35,34 @@ export default function HomeSection() {
           </p>
 
           <div className="flex flex-col items-center sm:flex-row gap-4 justify-center">
-            <Button className="w-50 sm:w-full sm:flex-1 py-4 sm:py-6">
+            <Link
+              href={"mailto:mrdalecabarle@gmail.com"}
+              className={`w-full sm:flex-1 py-4 sm:py-6 ${buttonVariants({ variant: "default" })}`}
+            >
               Start a conversation
               <ArrowUpRight className="ml-2 h-4 w-4" />
-            </Button>
-            <Button
-              variant="outline"
-              className="w-50 sm:w-full sm:flex-1 py-4 sm:py-6 bg-transparent"
+            </Link>
+
+            <Link
+              href="https://github.com/DCDev04"
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "w-full sm:flex-1 py-4 sm:py-6 border-primary-foreground bg-transparent",
+              )}
             >
               Github
-            </Button>
-            <Button
-              variant="outline"
-              className="w-50 sm:w-full sm:flex-1 py-4 sm:py-6 bg-transparent"
+            </Link>
+
+            <Link
+              href={"https://linkedin.com/in/albert-dale-cabarle-451444268"}
+              target="_"
+              className={cn(
+                buttonVariants({ variant: "outline" }),
+                "w-full sm:flex-1 py-4 sm:py-6 border-primary-foreground bg-transparent",
+              )}
             >
               LinkedIn
-            </Button>
+            </Link>
           </div>
         </div>
         <div className="hidden md:flex items-center justify-center">

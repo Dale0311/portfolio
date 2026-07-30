@@ -2,7 +2,6 @@
 
 import logo from "@/asset/logo.svg";
 import Image from "next/image";
-import { Button } from "./ui/button";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -30,6 +29,15 @@ export default function Navbar() {
     };
   }, []);
 
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
+
+    window.history.replaceState(null, "", `#${id}`);
+  };
+
   const style = cn(
     `
     relative text-sm font-medium transition-colors
@@ -49,7 +57,14 @@ export default function Navbar() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] bg-size-[40px_40px] animate-[rain_50s_linear_infinite]" />
       <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
         <nav className="flex justify-between mx-auto py-6">
-          <Link href="#hero" className="flex items-center space-x-4">
+          <Link
+            href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollTo("hero");
+            }}
+            className="flex items-center space-x-4"
+          >
             <Image
               src={logo}
               alt="my logo"
@@ -63,28 +78,26 @@ export default function Navbar() {
           <ul className="hidden md:flex items-center space-x-8">
             {navItems.map((nav) => (
               <li key={nav.href}>
-                <Link href={nav.href} className={style}>
+                <Link
+                  href={nav.href}
+                  className={style}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollTo(nav.href.slice(1));
+                  }}
+                >
                   {nav.label}
                 </Link>
               </li>
             ))}
-
-            <li>
-              <Button
-                variant="outline"
-                className={`px-4 py-2 bg-transparent ${
-                  isScrolled
-                    ? "border-foreground text-foreground hover:bg-foreground hover:text-primary-foreground "
-                    : "border-primary-foreground text-primary-foreground hover:bg-primary-foreground hover:text-foreground "
-                }`}
-              >
-                Get in touch
-              </Button>
-            </li>
           </ul>
 
           <div className="flex md:hidden">
-            <NavDrawer isScrolled={isScrolled} />
+            <NavDrawer
+              isScrolled={isScrolled}
+              navItems={navItems}
+              scrollTo={scrollTo}
+            />
           </div>
         </nav>
       </div>
