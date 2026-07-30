@@ -234,3 +234,6 @@
     background-position: 120px 240px;
   }
 }
+body {
+  position: relative;
+}

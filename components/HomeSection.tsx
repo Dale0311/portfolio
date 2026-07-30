@@ -7,7 +7,8 @@ export default function HomeSection() {
   return (
     <div className="pt-16 pb-32 bg-[#1B1815] text-primary-foreground">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] bg-size-[40px_40px] animate-[rain_50s_linear_infinite]" />
-      <div className="w-3/5 mx-auto flex justify-between space-x-8">
+      <div className="mx-auto w-full max-w-7xl flex flex-col space-y-8 lg:flex-row px-4 sm:px-6 lg:px-8">
+        {/* <div className="w-full px-4 xl:w-3/5 mx-auto flex flex-col lg:flex-row space-x-8 space-y-8"> */}
         <div className="space-y-8 max-w-150">
           <Badge
             className="py-4 px-2 border-primary/10 tracking-widest flex items-center text-primary"
@@ -16,13 +17,13 @@ export default function HomeSection() {
             <span className="relative flex size-4 items-center justify-center rounded-full bg-primary/20">
               <span className="size-2 rounded-full bg-primary" />
             </span>
-            Full Stack Developer - Web Applications
+            Full Stack Developer
           </Badge>
-          <h1 className="text-6xl font-bold">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold">
             I turn ideas into useful digital {""}
             <span className="text-primary">experiences.</span>
           </h1>
-          <p className="w-3/4 text-lg text-primary-foreground/80">
+          <p className="md:w-3/4 text-sm sm:text-lg text-primary-foreground/80">
             I&apos;m Dale, a full stack developer who enjoys turning complex
             problems into simple, thoughtful, and useful experiences. I care
             about the details behind the interface, the people using it, and the
@@ -43,13 +44,13 @@ export default function HomeSection() {
             <Button
               size="lg"
               variant={"outline"}
-              className=" py-6 px-8 text-primary-foreground border border-border bg-transparent "
+              className=" py-6 px-8 text-primary-foreground border border-border bg-transparent"
             >
               LinkedIn
             </Button>
           </div>
         </div>
-        <div className="flex items-center">
+        <div className="hidden md:flex items-center ">
           <CodeWindow />
         </div>
       </div>

@@ -6,6 +6,7 @@ import { Button } from "./ui/button";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
+import NavDrawer from "./NavDrawer";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -39,7 +40,7 @@ export default function Navbar() {
       className={`sticky top-0 z-50 transition-colors duration-300 ${isScrolled ? "bg-[#FAF7F2] backdrop-blur-md border-b" : "bg-[#1B1815]"}`}
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] bg-size-[40px_40px] animate-[rain_50s_linear_infinite]" />
-      <div className="md:w-3/4 lg:w-3/5 mx-auto">
+      <div className="px-4 md:px-0 md:w-3/4 lg:w-3/5 mx-auto">
         <nav className="flex justify-between mx-auto py-6">
           <Link href="#" className="flex items-center space-x-4">
             <Image
@@ -52,7 +53,7 @@ export default function Navbar() {
             <h1 className={`text-sm font-medium ${logoStyle}`}>Dale Cabarle</h1>
           </Link>
 
-          <ul className="flex items-center space-x-8">
+          <ul className="hidden md:flex items-center space-x-8">
             <li>
               <Link href="#" className={style}>
                 About
@@ -84,6 +85,10 @@ export default function Navbar() {
               </Button>
             </li>
           </ul>
+
+          <div className="flex md:hidden">
+            <NavDrawer />
+          </div>
         </nav>
       </div>
     </div>
