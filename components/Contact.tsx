@@ -23,23 +23,22 @@ function Contact() {
           and practical solutions.
         </p>
 
-        {/* Actions */}
-        <div className="space-x-4">
-          <Button size="lg" className="text-primary-foreground py-6 px-8">
+        <div className="flex flex-col sm:flex-row gap-4 justify-center">
+          <Button className="w-full sm:flex-1 py-4 sm:py-6">
             Start a conversation
-            <ArrowUpRight />
+            <ArrowUpRight className="ml-2 h-4 w-4" />
           </Button>
+
           <Button
-            size="lg"
-            variant={"outline"}
-            className="py-6 px-8 text-primary-foreground border border-border bg-transparent"
+            variant="outline"
+            className="w-full sm:flex-1 py-4 sm:py-6 bg-transparent"
           >
             Github
           </Button>
+
           <Button
-            size="lg"
-            variant={"outline"}
-            className=" py-6 px-8 text-primary-foreground border border-border bg-transparent "
+            variant="outline"
+            className="w-full sm:flex-1 py-4 sm:py-6 bg-transparent"
           >
             LinkedIn
           </Button>

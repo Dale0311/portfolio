@@ -111,7 +111,7 @@ function Projects() {
 
         {/* Project showcase */}
         <div className="mt-12 overflow-hidden rounded-3xl bg-[#1B1815] text-primary-foreground">
-          <div className="grid min-h-[420px] lg:grid-cols-[3fr_2fr]">
+          <div className="grid min-h-[420px] md:grid-cols-[3fr_2fr]">
             {/* Main project information */}
             <div className="flex min-h-[420px] flex-col justify-between p-8 sm:p-10 lg:p-12">
               <div>
