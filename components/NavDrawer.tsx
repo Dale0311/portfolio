@@ -1,21 +1,27 @@
 "use client";
 
 import * as React from "react";
+import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 import {
   Drawer,
   DrawerClose,
   DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
 } from "@/components/ui/drawer";
 import { Menu, X } from "lucide-react";
 
-function NavDrawer() {
+const navItems = [
+  { label: "About", href: "#about" },
+  { label: "Projects", href: "#projects" },
+  { label: "Tech Stack", href: "#techstack" },
+  { label: "Contact", href: "#contact" },
+];
+
+function NavDrawer({ isScrolled }: { isScrolled: boolean }) {
   const [open, setOpen] = React.useState(false);
 
   return (
@@ -24,35 +30,43 @@ function NavDrawer() {
         render={
           <Button
             variant="outline"
-            size={"icon-lg"}
-            className={"text-foreground border border-border bg-transparent"}
+            size="icon-lg"
+            className={`border-border bg-transparent ${
+              !isScrolled && "text-primary-foreground"
+            }`}
           >
-            <Menu />
+            <Menu className="size-5" />
           </Button>
         }
       />
-      <DrawerContent>
-        <DrawerHeader>
-          <DrawerTitle className={"flex items-center justify-between"}>
-            <span className="text-xl">Menu</span>
+
+      <DrawerContent className="flex h-full max-w-sm flex-col">
+        <DrawerHeader className="border-b">
+          <DrawerTitle className="flex items-center justify-between my-4">
+            <span className="text-xl font-semibold">Menu</span>
+
             <DrawerClose
               render={
-                <Button variant="outline" size={"icon-lg"}>
-                  <X />
+                <Button variant="outline" size="icon-lg">
+                  <X className="size-5" />
                 </Button>
               }
             />
           </DrawerTitle>
-          <DrawerDescription>
-            We&apos;ll prepare your order as soon as possible.
-          </DrawerDescription>
         </DrawerHeader>
-        <div className="flex-1 scroll-fade overflow-y-auto p-4">
-          <p>Hello world1</p>
-        </div>
-        <DrawerFooter>
-          <Button>Confirm Delivery Time</Button>
-        </DrawerFooter>
+
+        <nav className="flex flex-1 flex-col px-4 py-6">
+          {navItems.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="rounded-lg px-4 py-4 text-lg font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
       </DrawerContent>
     </Drawer>
   );

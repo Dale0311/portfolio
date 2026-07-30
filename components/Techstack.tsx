@@ -30,7 +30,7 @@ const techStack = [
 
 function TechStack() {
   return (
-    <section>
+    <section id="techstack" className="scroll-mt-25">
       <div className="mx-auto">
         {/* Section heading */}
         <div>

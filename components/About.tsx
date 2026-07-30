@@ -1,6 +1,6 @@
 export function About() {
   return (
-    <section className="">
+    <section id="about" className="scroll-mt-25">
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-20">
         {/* Section heading */}
         <div>

@@ -8,6 +8,13 @@ import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import NavDrawer from "./NavDrawer";
 
+const navItems = [
+  { label: "About", href: "#about" },
+  { label: "Projects", href: "#projects" },
+  { label: "Tech Stack", href: "#techstack" },
+  { label: "Contact", href: "#contact" },
+];
+
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -54,23 +61,13 @@ export default function Navbar() {
           </Link>
 
           <ul className="hidden md:flex items-center space-x-8">
-            <li>
-              <Link href="#" className={style}>
-                About
-              </Link>
-            </li>
-
-            <li>
-              <Link href="#" className={style}>
-                Project
-              </Link>
-            </li>
-
-            <li>
-              <Link href="#" className={style}>
-                Tech Stack
-              </Link>
-            </li>
+            {navItems.map((nav) => (
+              <li key={nav.href}>
+                <Link href={nav.href} className={style}>
+                  {nav.label}
+                </Link>
+              </li>
+            ))}
 
             <li>
               <Button
@@ -87,7 +84,7 @@ export default function Navbar() {
           </ul>
 
           <div className="flex md:hidden">
-            <NavDrawer />
+            <NavDrawer isScrolled={isScrolled} />
           </div>
         </nav>
       </div>

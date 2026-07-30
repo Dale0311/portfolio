@@ -91,7 +91,7 @@ function Projects() {
   };
 
   return (
-    <section>
+    <section id="projects" className="scroll-mt-25">
       <div className="mx-auto">
         {/* Section heading */}
         <div className="max-w-2xl">
