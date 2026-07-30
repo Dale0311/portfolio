@@ -5,7 +5,7 @@ import CodeWindow from "./CodeBlock";
 
 export default function HomeSection() {
   return (
-    <div className="pt-16 pb-32 bg-[#1B1815] text-primary-foreground">
+    <section className="pt-16 pb-32 bg-[#1B1815] text-primary-foreground">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.06)_1px,transparent_1px)] bg-size-[40px_40px] animate-[rain_50s_linear_infinite]" />
 
       <div className="mx-auto w-full max-w-7xl flex flex-col gap-16 lg:flex-row px-4 sm:px-6 lg:px-8">
@@ -55,6 +55,6 @@ export default function HomeSection() {
           <CodeWindow />
         </div>
       </div>
-    </div>
+    </section>
   );
 }
